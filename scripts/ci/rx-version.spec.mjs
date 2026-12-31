@@ -5,7 +5,14 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseAllDocuments } from 'yaml';
-import { currentRxRelease, rxTagProblems, rxVersionProblems, rxVersionSources, taggedCommit } from './rx-version.mjs';
+import {
+  currentRxRelease,
+  rxTagProblems,
+  rxVersionProblems,
+  rxVersionSources,
+  taggedCommit,
+  trialCollaborationVersion
+} from './rx-version.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -39,8 +46,13 @@ const has = (problems, text) =>
 
 /** 协作包按另一个平台版本重新打包：两个清单里的文件名一起换。 */
 const repackCollaboration = async (f, from, to) => {
-  for (const file of ['apps/admin/package.json', 'apps/workbench/package.json'])
-    await f.change(file, `collaboration-${from}-file`, `collaboration-${to}-file`);
+  for (const file of ['apps/admin/package.json', 'apps/workbench/package.json']) {
+    // 试装：仓库里的协作包还是 0.0.33 的
+    const trial = (await readFile(join(f.directory, file), 'utf8')).includes(
+      `collaboration-${trialCollaborationVersion}-file`
+    );
+    await f.change(file, `collaboration-${trial ? trialCollaborationVersion : from}-file`, `collaboration-${to}-file`);
+  }
 };
 
 /** 三种漂移场景；source 是一份四处已一致的仓库（当前仓库，或模拟升级后的副本）。 */
@@ -109,11 +121,13 @@ test('锁文件里只有一份 @aiao/rx，传递依赖带进来的 @aiao/* 也�
     .at(-1)
     .toJS();
   // `packages` 按版本列；`snapshots` 按装出来的份数列：同一个版本配了两套对等依赖，就有两条
+  // 试装：@aiao/* 指到仓库里的安装包，文件名就是包名和版本
+  const trialFile = name => `file:vendor/aiao-${version}/${name.slice(1).replace('/', '-')}-${version}.tgz`;
   for (const section of ['packages', 'snapshots']) {
     const locked = Object.keys(lock[section])
       .map(key => /^(@aiao\/[^@]+)@([^(]+)/.exec(key))
       .filter(Boolean)
-      .map(([, name, locked]) => ({ name, version: locked }));
+      .map(([, name, locked]) => ({ name, version: locked === trialFile(name) ? version : locked }));
     assert.deepEqual(
       locked.filter(({ name }) => name === '@aiao/rx'),
       [{ name: '@aiao/rx', version }],

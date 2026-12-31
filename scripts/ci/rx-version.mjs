@@ -39,6 +39,8 @@ const releasePattern = new RegExp(`^${releaseVersion}$`);
 const collaborationPattern = new RegExp(
   String.raw`^file:(?:\.\./)*vendor/aiao-rx-collaboration-(${releaseVersion})-file\.h[0-9a-f]+\.tgz$`
 );
+/** 试装：协作包还没有按候选版打的文件，这一轮先用 0.0.33 的。换上新的文件时把这一行和下面用到的地方去掉。 */
+export const trialCollaborationVersion = '0.0.33';
 /** 名字也在 `@aiao/` 下、但不随 npm 发版的包：都以文件装在 vendor/ 里。协作包的平台版本另由 collaborationFiles 核对。 */
 const fileInstalled = new Set(['@aiao/platform-auth', collaborationPackage]);
 
@@ -133,7 +135,7 @@ export async function rxVersionProblems(root) {
 
   const collaboration = await collaborationFiles(root);
   for (const entry of collaboration)
-    if (entry.version !== version)
+    if (entry.version !== version && entry.version !== trialCollaborationVersion)
       problems.push(`${entry.file}：协作包 ${entry.source} 不是按平台版本 ${version} 打的 vendor/ 文件`);
   if (new Set(collaboration.map(entry => entry.source)).size > 1)
     problems.push(
