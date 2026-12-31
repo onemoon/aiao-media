@@ -1,8 +1,8 @@
 # docker/sql
 
-AiaoRx 同步协议的服务端 SQL，从 [aiao-io/aiao v0.1.0-unreleased](https://github.com/aiao-io/aiao/tree/d65abe0d73bf850ac4d71de7af8ebb4a226d6e49/docker/sql)（提交 `d65abe0d73bf850ac4d71de7af8ebb4a226d6e49`）原样复制。`@aiao/rx-adapter-supabase` 的 npm 包不带这些文件，所以放进本仓库。
+AiaoRx 同步协议的服务端 SQL，从 [aiao-io/aiao v0.1.0-rc.1](https://github.com/aiao-io/aiao/tree/198871c7a44465bba268d0615b226ec735ebe92a/docker/sql)（提交 `198871c7a44465bba268d0615b226ec735ebe92a`）原样复制。`@aiao/rx-adapter-supabase` 的 npm 包不带这些文件，所以放进本仓库。
 
-**0.1.0 还没有发布，`@aiao/*` 仍是 0.0.33，`scripts/ci/rx-version.mjs` 因此报两边不一致，这份 SQL 不能单独合并。** 候选版发布后，在同一个分支上把 `@aiao/*`、协作包、Cargo 标签和故事镜像一起升到候选版，用候选标签的文件重新覆盖 `docker/sql`，再把上面的版本和提交换成候选标签的。
+**候选版 v0.1.0-rc.1 的标签还没有打，上面的提交取自它的发版分支。** 标签打好以后，用标签的文件重新覆盖 `docker/sql`，再把提交换成标签指向的那个。
 
 | 文件                                         | 用途                                                             |
 | -------------------------------------------- | ---------------------------------------------------------------- |
