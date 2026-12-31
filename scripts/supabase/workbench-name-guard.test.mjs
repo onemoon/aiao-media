@@ -1,6 +1,6 @@
 /** 安装前查有没有别的应用占着工作台的名字（MEDIA-US-009 AC20 里数据库看得到的那一半）。 */
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import {
   account,
@@ -66,6 +66,16 @@ test('同步用的三份名单与装好的库一致，同步 SQL 加了表或函
     );
     assert.deepEqual(listed('c_synced'), await installed('SELECT "tableName" AS name FROM public.rx_sync_entity'));
   });
+  // 联合部署的升级第一步就查名字，那时库里还是旧版的函数：新版去掉的要另外列着，不然会把自己当成别的应用
+  const frozen = new URL('fixtures/platform-0.0.33/', import.meta.url);
+  const former = (
+    await Promise.all((await readdir(frozen)).map(name => readFile(new URL(name, frozen), 'utf8')))
+  ).flatMap(sql => [...sql.matchAll(/^CREATE (?:OR REPLACE )?FUNCTION public\.(rx_\w+)/gm)].map(match => match[1]));
+  assert.ok(former.length > 50);
+  assert.deepEqual(
+    listed('c_retired'),
+    [...new Set(former)].filter(name => !listed('c_functions').includes(name)).sort()
+  );
 });
 
 test('自己的库都放行：没装过、重放了平台 SQL、装好、启用、回退，装到一半失败过的也行', () =>
@@ -298,3 +308,19 @@ test('联合部署里别的应用在用媒体的同步表或变更频道时不�
     await guard(db);
   });
 });
+
+test('平台 SQL 从 0.1.0 退回 0.0.33 以后，变更日志上多一条平台自己的策略，这一版照样装得上', () =>
+  withDatabase(jointProject, async db => {
+    // 与平台 0.1.0 的 docker/sql/production/rx-change-log-downgrade.sql 同名：退回的最后一步要重跑这一版的安装
+    await db.exec(`CREATE POLICY rx_change_read_own_void ON public.rx_change FOR SELECT TO authenticated
+      USING (namespace = 'rx:void' AND bucket = 'rx:void:' || (SELECT auth.uid())::text)`);
+    await guard(db);
+    // 只认同步表上的：别的应用的表用着变更日志，策略叫这个名字也照样拦
+    await db.exec(`
+      CREATE TABLE public.orders (id text);
+      ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+      CREATE POLICY rx_change_read_own_void ON public.orders FOR SELECT
+        USING (EXISTS (SELECT 1 FROM public.rx_change c WHERE c."entityId" = orders.id));
+    `);
+    await assert.rejects(guard(db), /不安装：\n {2}- 策略 rx_change_read_own_void on public\.orders$/);
+  }));
