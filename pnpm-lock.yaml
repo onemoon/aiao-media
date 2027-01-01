@@ -556,8 +556,8 @@ importers:
         specifier: file:../../vendor/aiao-0.1.0-rc.1/aiao-rx-angular-0.1.0-rc.1.tgz
         version: file:vendor/aiao-0.1.0-rc.1/aiao-rx-angular-0.1.0-rc.1.tgz(451a80c90ac1857d1c938fa5af29ae46)
       '@aiao/rx-collaboration':
-        specifier: file:../../vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz
-        version: file:vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz(c8c24b7860f36843213e789c4517920f)
+        specifier: file:../../vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz
+        version: file:vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz(9c51a85a452d145ae955244cfe25cc0a)
       '@aiao/rx-i18n':
         specifier: file:../../vendor/aiao-0.1.0-rc.1/aiao-rx-i18n-0.1.0-rc.1.tgz
         version: file:vendor/aiao-0.1.0-rc.1/aiao-rx-i18n-0.1.0-rc.1.tgz(@aiao/rx@file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2))
@@ -893,8 +893,8 @@ importers:
         specifier: file:../../vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-supabase-0.1.0-rc.1.tgz
         version: file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-supabase-0.1.0-rc.1.tgz(@aiao/rx@file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2))(@supabase/supabase-js@2.121.0)(rxjs@7.8.2)
       '@aiao/rx-collaboration':
-        specifier: file:../../vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz
-        version: file:vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz(c8c24b7860f36843213e789c4517920f)
+        specifier: file:../../vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz
+        version: file:vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz(9c51a85a452d145ae955244cfe25cc0a)
       '@aiao/rx-model':
         specifier: file:../../vendor/aiao-0.1.0-rc.1/aiao-rx-model-0.1.0-rc.1.tgz
         version: file:vendor/aiao-0.1.0-rc.1/aiao-rx-model-0.1.0-rc.1.tgz(@aiao/rx-plugin-working-tree@file:vendor/aiao-0.1.0-rc.1/aiao-rx-plugin-working-tree-0.1.0-rc.1.tgz(@aiao/rx@file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2))(vitest@5.1.2))(@aiao/rx@file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2))(@visactor/vtable-editors@1.26.9)(@visactor/vtable@1.26.9)
@@ -1085,27 +1085,43 @@ packages:
     peerDependencies:
       '@aiao/rx': ^0.1.0-rc.1
 
-  '@aiao/rx-collaboration@file:vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz':
-    resolution: {integrity: sha512-AaTcuRKhwdKfHv0GfiA2V+bKgPJfh1KXQbJrCBA56XcJ5HXr+AvfmbO1NSPwZXdAqAQTqKwCC05rZWDKrb6nBw==, tarball: file:vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz}
-    version: 0.0.33-file.h4e3f6910e1
+  '@aiao/rx-collaboration@file:vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz':
+    resolution: {integrity: sha512-P3ZP7OYP9se0KcjShV1JTFbVKglTL95NY9JpbLgiOQRWYT7fSZ0Rb/EMDAOKOlwzKw7GipPn8ocNumxROJc7/g==, tarball: file:vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz}
+    version: 0.1.0-rc.1-file.h9a3c85174f
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
-      '@aiao/error-reporting': 0.0.33
-      '@aiao/rx': 0.0.33
-      '@aiao/rx-adapter-supabase': 0.0.33
-      '@aiao/rx-model': 0.0.33
-      '@aiao/rx-plugin-history': 0.0.33
-      '@aiao/rx-plugin-sync': 0.0.33
-      '@aiao/rx-plugin-team': 0.0.33
-      '@aiao/rx-plugin-working-tree': 0.0.33
-      '@aiao/supabase-dev': 0.0.33
-      '@aiao/supabase-jwt': 0.0.33
-      '@aiao/supabase-sql': 0.0.33
+      '@aiao/error-reporting': 0.1.0-rc.1
+      '@aiao/rx': 0.1.0-rc.1
+      '@aiao/rx-adapter-pglite': 0.1.0-rc.1
+      '@aiao/rx-adapter-supabase': 0.1.0-rc.1
+      '@aiao/rx-model': 0.1.0-rc.1
+      '@aiao/rx-plugin-history': 0.1.0-rc.1
+      '@aiao/rx-plugin-sync': 0.1.0-rc.1
+      '@aiao/rx-plugin-team': 0.1.0-rc.1
+      '@aiao/rx-plugin-working-tree': 0.1.0-rc.1
+      '@aiao/supabase-dev': 0.1.0-rc.1
+      '@aiao/supabase-jwt': 0.1.0-rc.1
+      '@aiao/supabase-sql': 0.1.0-rc.1
+      '@playwright/test': '*'
       '@supabase/supabase-js': ^2.120.0
       '@visactor/vtable': ~1.26.9
       '@visactor/vtable-editors': ~1.26.9
+      happy-dom: '*'
       rxjs: ^7.8.2
+      typescript: 6.0.3
+      vitest: '*'
+    peerDependenciesMeta:
+      '@aiao/rx-adapter-pglite':
+        optional: true
+      '@playwright/test':
+        optional: true
+      happy-dom:
+        optional: true
+      typescript:
+        optional: true
+      vitest:
+        optional: true
 
   '@aiao/rx-devtools@file:vendor/aiao-0.1.0-rc.1/aiao-rx-devtools-0.1.0-rc.1.tgz':
     resolution: {integrity: sha512-wjj/zh1758M/7HF9EKmVBSDk9ZO8BH/4HR9VtMuN30zrhld3vXi9kk1P70VZKZFH6DTyRlCd4MDoni/zXLq9eQ==, tarball: file:vendor/aiao-0.1.0-rc.1/aiao-rx-devtools-0.1.0-rc.1.tgz}
@@ -7647,7 +7663,7 @@ snapshots:
       jiti: 2.7.0
       ts-morph: 28.0.0
 
-  '@aiao/rx-collaboration@file:vendor/aiao-rx-collaboration-0.0.33-file.h4e3f6910e1.tgz(c8c24b7860f36843213e789c4517920f)':
+  '@aiao/rx-collaboration@file:vendor/aiao-rx-collaboration-0.1.0-rc.1-file.h9a3c85174f.tgz(9c51a85a452d145ae955244cfe25cc0a)':
     dependencies:
       '@aiao/error-reporting': file:vendor/aiao-0.1.0-rc.1/aiao-error-reporting-0.1.0-rc.1.tgz
       '@aiao/rx': file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2)
@@ -7669,6 +7685,12 @@ snapshots:
       pg: 8.23.1
       rxjs: 7.8.2
       tslib: 2.9.1
+    optionalDependencies:
+      '@aiao/rx-adapter-pglite': file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-pglite-0.1.0-rc.1.tgz(@aiao/rx@file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz(vitest@5.1.2))
+      '@playwright/test': 1.66.1
+      happy-dom: 21.0.4
+      typescript: 6.0.3(patch_hash=ef3c2292deb88eb14130359d5acc1febc0226af46b7b945db6c7250c6cb4efbb)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@22.1.0(supports-color@10.2.2))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.108.2)(yaml@2.9.1))
     transitivePeerDependencies:
       - pg-native
 
