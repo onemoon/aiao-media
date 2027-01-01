@@ -199,7 +199,7 @@ test('名字只是相像的不受影响，工作台照样装得上、核对得�
       CREATE FUNCTION public.admin_list_users() RETURNS int LANGUAGE sql AS 'SELECT 1';
       CREATE FUNCTION public.rx_team_roster() RETURNS int LANGUAGE sql AS 'SELECT 1';
       REVOKE ALL ON FUNCTION public.rx_team_roster() FROM PUBLIC, anon, authenticated;
-      -- 协作包的示例迁移也用这四个名字，这里没有装它们
+      -- 旧协作包的示例迁移也用这四个名字，这里没有装它们
       CREATE TABLE public.published_catalog_items (id int);
       CREATE TABLE public.admin_orders (id int);
       CREATE TABLE public.storefront_cart_items (id int);
