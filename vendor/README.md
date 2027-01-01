@@ -19,3 +19,5 @@
 来源提交就是候选版标签 `v0.1.0-rc.1`。平台发布 0.1.0 以后换成按正式版打的文件。
 
 在上游仓库执行 `pnpm nx run rx-collaboration:pack` 打包，把 `dist/tarball/` 里的文件复制到这里，改 `apps/admin` 和 `apps/workbench` 的引用后重新安装，再更新上表。它依赖的 `@aiao/*` 由应用自己安装，必须与文件名里的平台版本相同，`scripts/ci/rx-version.mjs` 会检查。本仓库不带它的源码，要改的地方提给上游。
+
+已经装过工作台的数据库换新版的次序，见[从 0.0.33 的协作包升上来](../deploy/supabase/workbench.md#从-0033-的协作包升上来)。

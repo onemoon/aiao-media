@@ -219,7 +219,7 @@ ADMIN_RELEASE_ID=<发布编号> node workbench-install/workbench.mjs register-sc
 
 第 9、10 步是第一次启用才做的。启用工作台之前的那个版本目录要留着，回退时还要用它的页面。
 
-**升级之前先查工作台是不是旧协作包装的**，查法见[内容工作台](../supabase/workbench.md#先查是不是旧协作包装的)。是的话先停下，在恢复出来的副本里走通再动中央数据库。
+**升级之前先查工作台是不是旧协作包装的**，查法见[内容工作台](../supabase/workbench.md#先查是不是旧协作包装的)。是的话先停下，在恢复出来的副本里走通再动中央数据库。第一次换到 0.1.0 的协作包，升级前后核对什么、怎么回退，见[从 0.0.33 的协作包升上来](../supabase/workbench.md#从-0033-的协作包升上来)。
 
 **升级以后一定要执行 `install`**：在这之前，管理员以外的成员都进不了后台，命令服务也拒绝启动，并写明缺哪个函数。
 
@@ -231,18 +231,19 @@ ADMIN_RELEASE_ID=<发布编号> node workbench-install/workbench.mjs register-sc
 
 ### 7.6 升级和安装时的报错
 
-| 报错                                                                  | 原因和做法                                                                                                                         |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `Refusing production upgrade: schema version does not match`          | 数据库不在 schema 30 到 40 之间，`DETAIL` 里是现在的版本。低于 30 的按第 3 节先升到 30。                                           |
-| `Refusing production upgrade: required product tables are missing`    | 连到了别的数据库，或者还没有执行平台迁移。                                                                                         |
-| `数据库里已经有别的应用在用工作台的名字，不安装`                      | 下面列出了是哪些。停下来，和平台侧一起确认，不要删别人的东西。                                                                     |
-| `数据库里已经有别的应用在用媒体的同步表或变更频道，不安装`            | 同上。那个应用的同步要换到自己的数据库，或者媒体不装在这个库里。                                                                   |
-| `Policy media_sso_session on … was not created by this file`          | 只是提醒，升级照常完成。处理办法见下面。                                                                                           |
-| `violates foreign key constraint "sso_binding_…"`                     | `app_id` 或 `tenant_id` 写错了，或者平台还没有登记这个应用、这个组织。                                                             |
-| `Media SSO requires schema 40 and the same registered app and tenant` | `app_id` 或 `tenant_id` 和上次绑定的不同；或者应用没有按共享登录登记、没有 OAuth 客户端，组织已停用。                              |
-| `rx: check these before the change log is rebuilt`                    | 重做日志之前有要人先看过的，逐条列在下面。做法见[平台同步 SQL 0.1.0](../supabase/platform-services.md#平台同步-sql-010schema-40)。 |
-| `rx: other sessions kept using the tables for a whole minute`         | 一直有人占着表：没结束的事务、长查询、正在备份。结束那个会话再执行同一份。                                                         |
-| `canceling statement due to lock timeout`                             | 有别的事务占着表，等了 5 秒没等到。换个空闲的时间再执行同一份。                                                                    |
+| 报错                                                                  | 原因和做法                                                                                                                                                                      |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Refusing production upgrade: schema version does not match`          | 数据库不在 schema 30 到 40 之间，`DETAIL` 里是现在的版本。低于 30 的按第 3 节先升到 30。                                                                                        |
+| `Refusing production upgrade: required product tables are missing`    | 连到了别的数据库，或者还没有执行平台迁移。                                                                                                                                      |
+| `数据库里已经有别的应用在用工作台的名字，不安装`                      | 下面列出了是哪些。停下来，和平台侧一起确认，不要删别人的东西。                                                                                                                  |
+| `数据库里已经有别的应用在用媒体的同步表或变更频道，不安装`            | 同上。那个应用的同步要换到自己的数据库，或者媒体不装在这个库里。列出来的都是 `rx_` 开头的函数时，多半是在升过级的库上执行了旧版的 `install`：改用这一版的，只退应用时不用执行。 |
+| `产品的数据库还没升级到 schema 40，先执行编号迁移`                    | 先执行第 3 步的 `database/upgrade.sql`，再重跑 `install`。                                                                                                                      |
+| `Policy media_sso_session on … was not created by this file`          | 只是提醒，升级照常完成。处理办法见下面。                                                                                                                                        |
+| `violates foreign key constraint "sso_binding_…"`                     | `app_id` 或 `tenant_id` 写错了，或者平台还没有登记这个应用、这个组织。                                                                                                          |
+| `Media SSO requires schema 40 and the same registered app and tenant` | `app_id` 或 `tenant_id` 和上次绑定的不同；或者应用没有按共享登录登记、没有 OAuth 客户端，组织已停用。                                                                           |
+| `rx: check these before the change log is rebuilt`                    | 重做日志之前有要人先看过的，逐条列在下面。做法见[平台同步 SQL 0.1.0](../supabase/platform-services.md#平台同步-sql-010schema-40)。                                              |
+| `rx: other sessions kept using the tables for a whole minute`         | 一直有人占着表：没结束的事务、长查询、正在备份。结束那个会话再执行同一份。                                                                                                      |
+| `canceling statement due to lock timeout`                             | 有别的事务占着表，等了 5 秒没等到。换个空闲的时间再执行同一份。                                                                                                                 |
 
 旧版的 `media-sso.sql` 按名字的前缀加登录限制，中央数据库里别的应用叫 `media_*`、`rx_*` 的表也会被加上，它们的用户就读不到、写不了。重跑现在的版本会自动去掉，只删和旧版写法完全一样的 `media_sso_session`。同名而写法不同的会留着，并给出上面那条提醒：请和那张表所属的应用一起看清是谁建的，确认是媒体误加的，再由数据库管理员执行 `DROP POLICY media_sso_session ON public.<表名>;`。
 

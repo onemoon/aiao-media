@@ -113,7 +113,7 @@ pnpm --dir apps/web exec wrangler secret put MEDIA_WORKBENCH_DATABASE_URL --name
 ## 更新、回退和排查
 
 - **更新**：先升级数据库，再执行 `joint-deploy`，步骤见[下面](#更新)。
-- **回退**：`wrangler rollback --name aiao-media-joint`，数据库不退，旧版在新库上照常工作。加了新的持久对象类以后，不能退到加之前的版本。
+- **回退**：`wrangler rollback --name aiao-media-joint`，数据库不退，旧版在新库上照常工作。装过工作台的不要再执行旧版的 `install`，原因见[从 0.0.33 的协作包升上来](../supabase/workbench.md#从-0033-的协作包升上来)。加了新的持久对象类以后，不能退到加之前的版本。
 - **`/api/health` 回 503**：看 Worker 日志。写着 `misconfigured` 是设置问题，后面有变量名；没有就是数据库连不上，或者登录账号、应用绑定不对。
 - **命令回 502**：Worker 日志里 `Workbench service unavailable` 后面是原因。`exited before it was ready` 说明服务自己拒绝启动，多半是连接串不是 `admin_collaboration`，或者工作台没装好；用同一个连接串在本机跑 `workbench.mjs verify` 能看到具体是哪一条。
 - 没取回的生成任务在设置有问题时不会丢，每 30 秒再试一次。
