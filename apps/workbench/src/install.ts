@@ -18,10 +18,11 @@ export async function install(db: pg.Pool, log: Log): Promise<void> {
   const files = await installFiles();
   const client = await db.connect();
   try {
+    // 协作包只认 0.1.0 的平台 SQL，它由产品的编号迁移装。升级重做日志时建这张表，退回旧版时改名
     const { rows } = await client.query<{ ready: boolean }>(
-      "SELECT to_regclass('media_private.provider_credentials') IS NOT NULL AS ready"
+      "SELECT to_regclass('public.rx_change_before_rebuild') IS NOT NULL AS ready"
     );
-    if (!rows[0]?.ready) throw new Refusal('产品的数据库还没升级到 schema 37，先执行编号迁移');
+    if (!rows[0]?.ready) throw new Refusal('产品的数据库还没升级到 schema 40，先执行编号迁移');
 
     // 协作包一装就覆盖同名的东西，别的应用在用时要在这之前停下
     await runScript(client, files.workbench, 'name-guard.sql');

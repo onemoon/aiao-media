@@ -5,7 +5,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { fixture, serveDatabase, type TestDatabase } from '../test/database.ts';
+import { fixture, historicalSql, serveDatabase, type TestDatabase } from '../test/database.ts';
 import { openInstalled } from '../test/stack.ts';
 import { asAdministrator } from './acting-admin.ts';
 import { runCommand } from './commands.ts';
@@ -100,10 +100,16 @@ test('权限被改过时核对逐条指出来；重跑安装能修好换掉的�
     );
   }));
 
-test('产品的迁移没做完时不安装', () =>
-  withBench(fixture.mediaProject, async bench => {
-    await bench.exclusive(db => db.exec('DROP TABLE media_private.provider_credentials'));
-    assert.match(await bench.refuse('install'), /先执行编号迁移/);
+/** 产品的数据库停在 schema 39：平台 SQL 还是 0.0.33 的。 */
+async function formerProject(): Promise<PGlite> {
+  const db = await fixture.emptyProject();
+  await db.exec(await historicalSql(39));
+  return db;
+}
+
+test('产品的迁移没做完时不安装，说明要先升到哪一版', () =>
+  withBench(formerProject, async bench => {
+    assert.equal(await bench.refuse('install'), '产品的数据库还没升级到 schema 40，先执行编号迁移');
     assert.equal(await bench.exclusive(db => fixture.value(db, "SELECT to_regnamespace('rx_team')")), null);
   }));
 
